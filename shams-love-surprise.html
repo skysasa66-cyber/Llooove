@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09070b">
+<title>رسالة من صاصا ❤️</title>
+<style>
+:root{--gold:#e4c36b;--pink:#ff6fae;--bg:#09070b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 45%,#351226 0%,#160d19 45%,#09070b 100%);display:flex;align-items:center;justify-content:center}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.float-heart{position:absolute;bottom:-60px;opacity:0;animation:rise linear forwards;filter:drop-shadow(0 0 8px #ff5c9a88)}
+@keyframes rise{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}12%{opacity:.9}85%{opacity:.75}100%{transform:translateY(-115vh) scale(1.25) rotate(35deg);opacity:0}}
+.wrap{position:relative;z-index:2;width:min(92vw,520px);text-align:center;padding:24px 18px}
+.panel{background:linear-gradient(145deg,#211521eF,#100c13ed);border:1px solid #9b5274;border-radius:28px;padding:28px 18px;box-shadow:0 0 55px #ff4d9a24, inset 0 0 30px #e4c36b08}
+.kicker{color:var(--gold);letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(30px,8vw,46px);color:#ffe6a0;margin:12px 0;text-shadow:0 0 22px #e4c36b66}
+p{line-height:2;color:#f7e7ef}
+#start{border:1px solid #f0d88b;border-radius:16px;padding:15px 24px;background:linear-gradient(120deg,#f1d98b,#b48a36);color:#17100a;font-size:17px;font-weight:bold;width:100%;margin-top:16px;cursor:pointer}
+#reveal{display:none}
+.big-heart{font-size:clamp(100px,30vw,160px);line-height:1.2;display:inline-block;filter:drop-shadow(0 0 24px #ff4d9a);animation:heartbeat 1.1s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.words{display:grid;gap:10px;margin-top:14px}
+.word{font-weight:bold;font-size:clamp(21px,5.5vw,29px);color:#ffd5e7;text-shadow:0 0 15px #ff4d9a66;animation:appear .8s both}
+.word:nth-child(2){animation-delay:.35s;color:#ffe6a0}
+.word:nth-child(3){animation-delay:.7s}
+.word:nth-child(4){animation-delay:1.05s;color:#ff9fc6}
+.word:nth-child(5){animation-delay:1.4s;color:#ffe6a0}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.signature{margin-top:22px;color:var(--gold);font-size:17px}
+.again{margin-top:18px;background:transparent;color:#f4d9e6;border:1px solid #9b5274;border-radius:12px;padding:10px 16px;font-family:inherit}
+.sparkle{color:#ffe6a0}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main class="wrap">
+  <section class="panel" id="intro">
+    <div class="kicker">A LITTLE SURPRISE FOR YOU</div>
+    <div style="font-size:48px;margin:12px">💌</div>
+    <h1>يا شمس ❤️</h1>
+    <p>في رسالة صغيرة مستنياكي…<br>اضغطي وافتحي المفاجأة يا أجمل شمس.</p>
+    <button id="start" onclick="revealLove()">افتحي رسالتك ❤️</button>
+  </section>
+
+  <section class="panel" id="reveal">
+    <div class="kicker">صغيرة في حجمها… كبيرة في معناها</div>
+    <div class="big-heart">❤️</div>
+    <h1>شمس ❤️ صاصا</h1>
+    <div class="words">
+      <div class="word">I LOVE YOU ❤️</div>
+      <div class="word">بحبك يا شمس 💗</div>
+      <div class="word">وبعشقككك 🌹</div>
+      <div class="word">إنتي مزززة يا بنت 😍</div>
+      <div class="word">إنتي أحلى مفاجأة في يومي ✨</div>
+    </div>
+    <p style="margin-top:18px">كل القلوب دي ليكي… وكل الكلام الحلو ده من صاصا 💛</p>
+    <div class="signature">بحبك يا شمس ♡</div>
+    <button class="again" onclick="burst(35)">اضغطي عشان قلوب أكتر 💞</button>
+  </section>
+</main>
+<script>
+const field=document.getElementById('hearts');
+let heartTimer=null;
+function oneHeart(){
+ const el=document.createElement('span');
+ el.className='float-heart';
+ const symbols=['❤️','💗','💖','💕','💘','💝','✨'];
+ el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.left=(Math.random()*100)+'vw';
+ el.style.fontSize=(18+Math.random()*30)+'px';
+ const duration=4+Math.random()*4;
+ el.style.animationDuration=duration+'s';
+ field.appendChild(el);
+ setTimeout(()=>el.remove(),duration*1000+100);
+}
+function burst(n=24){for(let i=0;i<n;i++)setTimeout(oneHeart,i*65)}
+function revealLove(){
+ document.getElementById('intro').style.display='none';
+ document.getElementById('reveal').style.display='block';
+ burst(55);
+ if(heartTimer)clearInterval(heartTimer);
+ heartTimer=setInterval(oneHeart,260);
+}
+</script>
+</body>
+</html>
